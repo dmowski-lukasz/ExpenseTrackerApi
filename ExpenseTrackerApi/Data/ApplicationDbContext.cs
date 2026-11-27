@@ -10,9 +10,9 @@ public class ApplicationDbContext : DbContext
         : base(options)
     {
     }
-
     public DbSet<Expense> Expenses => Set<Expense>();
     public DbSet<Category> Categories => Set<Category>();
+    public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -20,24 +20,28 @@ public class ApplicationDbContext : DbContext
             .Property(e => e.Amount)
             .HasPrecision(18, 2);
 
-        modelBuilder.Entity<Category>()
-            .HasData(
-                new Category
-                {
-                    Id = 1,
-                    Name = "Food"
-                },
-                new Category
-                {
-                    Id = 2,
-                    Name = "Transport"
-                },
-                new Category
-                {
-                    Id = 3,
-                    Name = "Media"
-                }
-            );
+        modelBuilder.Entity<User>()
+            .HasIndex(x => x.Email)
+            .IsUnique();
+
+        //modelBuilder.Entity<Category>()
+        //    .HasData(
+        //        new Category
+        //        {
+        //            Id = 1,
+        //            Name = "Food"
+        //        },
+        //        new Category
+        //        {
+        //            Id = 2,
+        //            Name = "Transport"
+        //        },
+        //        new Category
+        //        {
+        //            Id = 3,
+        //            Name = "Media"
+        //        }
+        //    );
 
     }
 }

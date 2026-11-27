@@ -14,11 +14,12 @@ public class ExpenseService : IExpenseService
         _dbContext = dbContext;
     }
 
-    public async Task<List<ExpenseDto>> GetAllAsync()
+    public async Task<List<ExpenseDto>> GetAllAsync(int userId)
     {
         var expenses = await _dbContext.Expenses
-            .Include(x => x.Category)
-            .ToListAsync();
+        .Where(x => x.UserId == userId)
+        .Include(x => x.Category)
+        .ToListAsync();
 
         var expensesDtos = expenses.Select(e => new ExpenseDto
         {
@@ -31,11 +32,11 @@ public class ExpenseService : IExpenseService
         return expensesDtos;
     }
 
-    public async Task<ExpenseDto?> GetByIdAsync(int id)
+    public async Task<ExpenseDto?> GetByIdAsync(int id, int userId)
     {
         var expense = await _dbContext.Expenses
             .Include(x => x.Category)
-            .FirstOrDefaultAsync(x => x.Id == id);
+            .FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
 
         if (expense is null)
         {
@@ -53,7 +54,7 @@ public class ExpenseService : IExpenseService
         return expenseDto;
     }
 
-    public async Task<ExpenseDto?> CreateAsync(CreateExpenseDto dto)
+    public async Task<ExpenseDto?> CreateAsync(CreateExpenseDto dto, int userId)
     {
         var categoryExists = await _dbContext.Categories
             .AnyAsync(c => c.Id == dto.CategoryId);
@@ -68,7 +69,8 @@ public class ExpenseService : IExpenseService
             Amount = dto.Amount,
             Description = dto.Description,
             Date = dto.Date,
-            CategoryId= dto.CategoryId
+            CategoryId= dto.CategoryId,
+            UserId = userId
 
         };
 
@@ -91,10 +93,10 @@ public class ExpenseService : IExpenseService
         return expenseDto;
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(int id, int userId)
     {
         var expense = await _dbContext.Expenses
-            .FirstOrDefaultAsync(x => x.Id == id);
+            .FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
 
         if (expense is null)
         {
@@ -108,11 +110,11 @@ public class ExpenseService : IExpenseService
         return true;
     }
 
-    public async Task<ExpenseDto?> UpdateAsync(int id, UpdateExpenseDto dto)
+    public async Task<ExpenseDto?> UpdateAsync(int id, UpdateExpenseDto dto, int userId)
     {
 
         var expense = await _dbContext.Expenses
-            .FirstOrDefaultAsync(x => x.Id == id);
+            .FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
 
         if (expense is null)
         {

@@ -5,8 +5,8 @@ namespace ExpenseTrackerApi.Services
 {
     public interface ICategoryService
     {
-        Task<List<Category>> GetAllAsync();
+        Task<List<CategoryDto>> GetAllAsync();
 
-        Task<Category> CreateAsync(CreateCategoryDto dto);
+        Task<CategoryDto> CreateAsync(CreateCategoryDto dto);
     }
 }

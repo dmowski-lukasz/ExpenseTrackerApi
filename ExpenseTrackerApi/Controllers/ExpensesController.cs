@@ -2,12 +2,15 @@
 using ExpenseTrackerApi.DTOs;
 using ExpenseTrackerApi.Entities;
 using ExpenseTrackerApi.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace ExpenseTrackerApi.Controllers
 {
     [ApiController]
+    [Authorize]
     [Route("api/[controller]")]
     public class ExpensesController : ControllerBase
     {
@@ -21,7 +24,17 @@ namespace ExpenseTrackerApi.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            var expenses = await _expenseService.GetAllAsync();
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+
+            if (userIdClaim is null)
+            {
+                return Unauthorized();
+            }
+
+            var userId = int.Parse(userIdClaim.Value);
+
+            var expenses =
+                await _expenseService.GetAllAsync(userId);
 
             return Ok(expenses);
         }
@@ -29,7 +42,16 @@ namespace ExpenseTrackerApi.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
-            var expense = await _expenseService.GetByIdAsync(id);
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+
+            if (userIdClaim is null)
+            {
+                return Unauthorized();
+            }
+
+            var userId = int.Parse(userIdClaim.Value);
+
+            var expense = await _expenseService.GetByIdAsync(id, userId);
 
             if (expense is null)
             {
@@ -42,11 +64,20 @@ namespace ExpenseTrackerApi.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateExpenseDto dto)
         {
-            var createdExpense = await _expenseService.CreateAsync(dto);
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+
+            if (userIdClaim is null)
+            {
+                return Unauthorized();
+            }
+
+            var userId = int.Parse(userIdClaim.Value);
+
+            var createdExpense = await _expenseService.CreateAsync(dto, userId);
 
             if (createdExpense is null)
             {
-                return BadRequest("Category does not exist.");
+                return BadRequest("Category does not exist");
             }
 
             return CreatedAtAction( 
@@ -61,7 +92,16 @@ namespace ExpenseTrackerApi.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            var deleted = await _expenseService.DeleteAsync(id);
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+
+            if (userIdClaim is null)
+            {
+                return Unauthorized();
+            }
+
+            var userId = int.Parse(userIdClaim.Value);
+
+            var deleted = await _expenseService.DeleteAsync(id, userId);
 
             if (deleted == false)
             {
@@ -74,7 +114,16 @@ namespace ExpenseTrackerApi.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, UpdateExpenseDto dto)
         {
-            var updatedExpense = await _expenseService.UpdateAsync(id, dto);
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+
+            if (userIdClaim is null)
+            {
+                return Unauthorized();
+            }
+
+            var userId = int.Parse(userIdClaim.Value);
+
+            var updatedExpense = await _expenseService.UpdateAsync(id, dto, userId);
 
             if (updatedExpense is null)
             {

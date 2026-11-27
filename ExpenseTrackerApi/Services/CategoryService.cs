@@ -14,12 +14,20 @@ namespace ExpenseTrackerApi.Services
             _dbContext = dbContext;
         }
 
-        public async Task<List<Category>> GetAllAsync()
+        public async Task<List<CategoryDto>> GetAllAsync()
         {
-            return await _dbContext.Categories.ToListAsync();
+            var categories = await _dbContext.Categories.ToListAsync();
+            
+            var categoryDtos = categories.Select(c => new CategoryDto
+            {
+                Id = c.Id,
+                Name = c.Name
+            }).ToList();
+
+            return categoryDtos;
         }
 
-        public async Task<Category> CreateAsync(CreateCategoryDto dto)
+        public async Task<CategoryDto> CreateAsync(CreateCategoryDto dto)
         {
             var category = new Category
             {
@@ -30,7 +38,13 @@ namespace ExpenseTrackerApi.Services
 
             await _dbContext.SaveChangesAsync();
 
-            return category;
+            var categoryDto = new CategoryDto
+            {
+                Id = category.Id,
+                Name = category.Name
+            };
+
+            return categoryDto;
         }
     }
 }
