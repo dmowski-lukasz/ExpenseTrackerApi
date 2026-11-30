@@ -37,6 +37,28 @@ namespace ExpenseTrackerApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Groceries"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Transport"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Media"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Entertainment"
+                        });
                 });
 
             modelBuilder.Entity("ExpenseTrackerApi.Entities.Expense", b =>

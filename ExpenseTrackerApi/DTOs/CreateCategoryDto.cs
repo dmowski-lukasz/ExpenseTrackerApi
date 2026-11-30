@@ -1,10 +1,12 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace ExpenseTrackerApi.DTOs;
-
-public class CreateCategoryDto
+namespace ExpenseTrackerApi.DTOs
 {
-    [Required]
-    [MaxLength(100)]
-    public string Name { get; set; } = string.Empty;
+    public class CreateCategoryDto
+    {
+        [Required]
+        [MaxLength(30)]
+        public string Name { get; set; } = string.Empty;
+    }
 }
+

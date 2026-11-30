@@ -33,8 +33,7 @@ namespace ExpenseTrackerApi.Controllers
 
             var userId = int.Parse(userIdClaim.Value);
 
-            var expenses =
-                await _expenseService.GetAllAsync(userId);
+            var expenses = await _expenseService.GetAllAsync(userId);
 
             return Ok(expenses);
         }

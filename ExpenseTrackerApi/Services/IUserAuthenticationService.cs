@@ -6,8 +6,6 @@ namespace ExpenseTrackerApi.Services
     {
         Task RegisterAsync(RegisterDto dto);
 
-        //Task<bool> LoginAsync(LoginDto dto);
-
         Task<LoginResponseDto?> LoginAsync(LoginDto dto);
 
     }

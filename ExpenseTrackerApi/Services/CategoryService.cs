@@ -22,6 +22,7 @@ namespace ExpenseTrackerApi.Services
             {
                 Id = c.Id,
                 Name = c.Name
+
             }).ToList();
 
             return categoryDtos;

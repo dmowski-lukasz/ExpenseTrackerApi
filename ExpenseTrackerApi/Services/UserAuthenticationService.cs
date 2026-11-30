@@ -7,14 +7,12 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.Extensions.Configuration;
 
 namespace ExpenseTrackerApi.Services
 {
     public class UserAuthenticationService : IUserAuthenticationService
     {
         private readonly ApplicationDbContext _dbContext;
-
         private readonly IConfiguration _configuration;
 
         public UserAuthenticationService(ApplicationDbContext dbContext, IConfiguration configuration)
@@ -29,15 +27,11 @@ namespace ExpenseTrackerApi.Services
             var user = new User
             {
                 Email = dto.Email,
-
-                // tymczasowo
-                //PasswordHash = dto.Password
             };
 
             var passwordHasher = new PasswordHasher<User>();
 
-            user.PasswordHash = passwordHasher
-                .HashPassword(user, dto.Password);
+            user.PasswordHash = passwordHasher.HashPassword(user, dto.Password);
 
             _dbContext.Users.Add(user);
 
@@ -54,22 +48,9 @@ namespace ExpenseTrackerApi.Services
                 return null;
             }
 
-            //return user.PasswordHash == dto.Password;
-
             var passwordHasher = new PasswordHasher<User>();
 
-            //var result = passwordHasher.VerifyHashedPassword(
-            //    user,
-            //    user.PasswordHash,
-            //    dto.Password);
-
-            //return result == PasswordVerificationResult.Success;
-
-            var verificationResult =
-        passwordHasher.VerifyHashedPassword(
-            user,
-            user.PasswordHash,
-            dto.Password);
+            var verificationResult = passwordHasher.VerifyHashedPassword( user, user.PasswordHash, dto.Password);
 
             if (verificationResult != PasswordVerificationResult.Success)
             {

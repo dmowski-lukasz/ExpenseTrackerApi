@@ -1,10 +1,12 @@
-﻿namespace ExpenseTrackerApi.Entities;
-
-public class Category
+﻿namespace ExpenseTrackerApi.Entities
 {
-    public int Id { get; set; }
+    public class Category
+    {
+        public int Id { get; set; }
 
-    public string Name { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
 
-    public ICollection<Expense> Expenses { get; set; } = new List<Expense>();
+        public ICollection<Expense> Expenses { get; set; } = new List<Expense>();
+    }
 }
+

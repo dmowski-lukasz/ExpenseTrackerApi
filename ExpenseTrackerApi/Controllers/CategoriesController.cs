@@ -5,15 +5,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ExpenseTrackerApi.Controllers;
 
-[ApiController]
 [Authorize]
+[ApiController]
 [Route("api/[controller]")]
 public class CategoriesController : ControllerBase
 {
     private readonly ICategoryService _categoryService;
 
-    public CategoriesController(
-        ICategoryService categoryService)
+    public CategoriesController(ICategoryService categoryService)
     {
         _categoryService = categoryService;
     }
@@ -21,8 +20,7 @@ public class CategoriesController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        var categories =
-            await _categoryService.GetAllAsync();
+        var categories = await _categoryService.GetAllAsync();
 
         return Ok(categories);
     }
@@ -31,8 +29,7 @@ public class CategoriesController : ControllerBase
     public async Task<IActionResult> Create(
         CreateCategoryDto dto)
     {
-        var category =
-            await _categoryService.CreateAsync(dto);
+        var category = await _categoryService.CreateAsync(dto);
 
         return Ok(category);
     }
